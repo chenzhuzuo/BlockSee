@@ -1,0 +1,183 @@
+{
+  "modules": [
+    {
+      "id": "hash-01",
+      "path": "/hash-01",
+      "category": "guide",
+      "order": 1,
+      "title": {
+        "zh": "Hash 是什么？",
+        "en": "What is Hash?"
+      },
+      "description": {
+        "zh": "理解数据的唯一指纹",
+        "en": "Understanding digital fingerprints"
+      },
+      "icon": "Link2",
+      "color": "from-cyan-400 via-blue-400 to-purple-500",
+      "difficulty": "beginner",
+      "duration": "5 分钟",
+      "prerequisites": [],
+      "quiz": "hash-01"
+    },
+    {
+      "id": "block-02",
+      "path": "/block-02",
+      "category": "guide",
+      "order": 2,
+      "title": {
+        "zh": "区块是什么？",
+        "en": "What is a Block?"
+      },
+      "description": {
+        "zh": "探索真实 BTC 区块结构",
+        "en": "Explore real BTC block structure"
+      },
+      "icon": "Box",
+      "color": "from-purple-400 via-pink-400 to-red-500",
+      "difficulty": "beginner",
+      "duration": "8 分钟",
+      "prerequisites": ["hash-01"],
+      "quiz": "block-02"
+    },
+    {
+      "id": "blockchain-03",
+      "path": "/blockchain-03",
+      "category": "guide",
+      "order": 3,
+      "title": {
+        "zh": "区块链是什么？",
+        "en": "What is Blockchain?"
+      },
+      "description": {
+        "zh": "见证链式连接的级联效应",
+        "en": "Witness the cascade effect of chain connection"
+      },
+      "icon": "Link",
+      "color": "from-pink-400 via-red-400 to-orange-500",
+      "difficulty": "beginner",
+      "duration": "7 分钟",
+      "prerequisites": ["block-02"],
+      "quiz": "blockchain-03"
+    },
+    {
+      "id": "mining-04",
+      "path": "/mining-04",
+      "category": "guide",
+      "order": 4,
+      "title": {
+        "zh": "挖矿是什么？",
+        "en": "What is Mining?"
+      },
+      "description": {
+        "zh": "理解工作量证明机制",
+        "en": "Understand Proof of Work"
+      },
+      "icon": "Pickaxe",
+      "color": "from-orange-400 via-red-400 to-yellow-500",
+      "difficulty": "beginner",
+      "duration": "8 分钟",
+      "prerequisites": ["block-02"],
+      "quiz": "mining-04"
+    },
+    {
+      "id": "halving-05",
+      "path": "/halving-05",
+      "category": "guide",
+      "order": 5,
+      "title": {
+        "zh": "减半机制是什么？",
+        "en": "What is Halving?"
+      },
+      "description": {
+        "zh": "理解比特币的稀缺性设计",
+        "en": "Understanding Bitcoin scarcity"
+      },
+      "icon": "TrendingDown",
+      "color": "from-yellow-400 via-orange-400 to-red-500",
+      "difficulty": "beginner",
+      "duration": "6 分钟",
+      "prerequisites": ["mining-04"],
+      "quiz": "halving-05"
+    },
+    {
+      "id": "keys-06",
+      "path": "/keys-06",
+      "category": "guide",
+      "order": 6,
+      "title": {
+        "zh": "公钥私钥是什么？",
+        "en": "What are Public & Private Keys?"
+      },
+      "description": {
+        "zh": "理解非对称加密原理",
+        "en": "Understanding asymmetric encryption"
+      },
+      "icon": "Key",
+      "color": "from-green-400 via-emerald-400 to-teal-500",
+      "difficulty": "beginner",
+      "duration": "7 分钟",
+      "prerequisites": ["halving-05"],
+      "quiz": "keys-06"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "hash-block",
+      "path": "/experiments/hash-block",
+      "category": "experiment",
+      "order": 4,
+      "title": {
+        "zh": "多节点共识",
+        "en": "Multi-node Consensus"
+      },
+      "description": {
+        "zh": "理解 PoW/PoS 共识机制",
+        "en": "Understand PoW/PoS consensus"
+      },
+      "icon": "Network",
+      "color": "from-green-400 via-teal-400 to-cyan-500",
+      "difficulty": "intermediate",
+      "duration": "10 分钟",
+      "prerequisites": ["blockchain-03"]
+    },
+    {
+      "id": "amm",
+      "path": "/experiments/amm",
+      "category": "experiment",
+      "order": 5,
+      "title": {
+        "zh": "DEX 定价",
+        "en": "DEX Pricing"
+      },
+      "description": {
+        "zh": "AMM 自动做市商机制",
+        "en": "AMM automated market maker"
+      },
+      "icon": "TrendingUp",
+      "color": "from-blue-400 via-indigo-400 to-purple-500",
+      "difficulty": "intermediate",
+      "duration": "10 分钟",
+      "prerequisites": ["blockchain-03"]
+    },
+    {
+      "id": "liquidation",
+      "path": "/experiments/liquidation",
+      "category": "experiment",
+      "order": 6,
+      "title": {
+        "zh": "杠杆爆仓",
+        "en": "Leverage Liquidation"
+      },
+      "description": {
+        "zh": "理解风险管理机制",
+        "en": "Understand risk management"
+      },
+      "icon": "AlertTriangle",
+      "color": "from-red-400 via-orange-400 to-yellow-500",
+      "difficulty": "intermediate",
+      "duration": "10 分钟",
+      "prerequisites": ["blockchain-03"]
+    }
+  ]
+}

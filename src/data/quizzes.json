@@ -1,0 +1,157 @@
+{
+  "quizzes": {
+    "hash-01": {
+      "moduleId": "hash-01",
+      "title": "hash.quiz.title",
+      "passingScore": 60,
+      "questions": [
+        {
+          "id": "h01-q1",
+          "type": "single",
+          "question": "hash.quiz.q1.question",
+          "options": ["hash.quiz.q1.opt1", "hash.quiz.q1.opt2", "hash.quiz.q1.opt3", "hash.quiz.q1.opt4"],
+          "correctAnswer": "hash.quiz.q1.opt2",
+          "explanation": "hash.quiz.q1.explanation",
+          "difficulty": "easy"
+        },
+        {
+          "id": "h01-q2",
+          "type": "boolean",
+          "question": "hash.quiz.q2.question",
+          "correctAnswer": "true",
+          "explanation": "hash.quiz.q2.explanation",
+          "difficulty": "easy"
+        },
+        {
+          "id": "h01-q3",
+          "type": "single",
+          "question": "hash.quiz.q3.question",
+          "options": ["hash.quiz.q3.opt1", "hash.quiz.q3.opt2", "hash.quiz.q3.opt3"],
+          "correctAnswer": "hash.quiz.q3.opt3",
+          "explanation": "hash.quiz.q3.explanation",
+          "difficulty": "medium"
+        },
+        {
+          "id": "h01-q4",
+          "type": "single",
+          "question": "hash.quiz.q4.question",
+          "options": ["hash.quiz.q4.opt1", "hash.quiz.q4.opt2", "hash.quiz.q4.opt3", "hash.quiz.q4.opt4"],
+          "correctAnswer": "hash.quiz.q4.opt1",
+          "explanation": "hash.quiz.q4.explanation",
+          "difficulty": "medium"
+        },
+        {
+          "id": "h01-q5",
+          "type": "multiple",
+          "question": "hash.quiz.q5.question",
+          "options": ["hash.quiz.q5.opt1", "hash.quiz.q5.opt2", "hash.quiz.q5.opt3", "hash.quiz.q5.opt4"],
+          "correctAnswer": ["hash.quiz.q5.opt1", "hash.quiz.q5.opt2", "hash.quiz.q5.opt4"],
+          "explanation": "hash.quiz.q5.explanation",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    "block-02": {
+      "moduleId": "block-02",
+      "title": "block.quiz.title",
+      "passingScore": 60,
+      "questions": [
+        {
+          "id": "b02-q1",
+          "type": "single",
+          "question": "block.quiz.q1.question",
+          "options": ["block.quiz.q1.opt1", "block.quiz.q1.opt2", "block.quiz.q1.opt3", "block.quiz.q1.opt4"],
+          "correctAnswer": "block.quiz.q1.opt2",
+          "explanation": "block.quiz.q1.explanation",
+          "difficulty": "easy"
+        },
+        {
+          "id": "b02-q2",
+          "type": "single",
+          "question": "block.quiz.q2.question",
+          "options": ["block.quiz.q2.opt1", "block.quiz.q2.opt2", "block.quiz.q2.opt3"],
+          "correctAnswer": "block.quiz.q2.opt1",
+          "explanation": "block.quiz.q2.explanation",
+          "difficulty": "medium"
+        },
+        {
+          "id": "b02-q3",
+          "type": "boolean",
+          "question": "block.quiz.q3.question",
+          "correctAnswer": "false",
+          "explanation": "block.quiz.q3.explanation",
+          "difficulty": "easy"
+        },
+        {
+          "id": "b02-q4",
+          "type": "single",
+          "question": "block.quiz.q4.question",
+          "options": ["block.quiz.q4.opt1", "block.quiz.q4.opt2", "block.quiz.q4.opt3", "block.quiz.q4.opt4"],
+          "correctAnswer": "block.quiz.q4.opt3",
+          "explanation": "block.quiz.q4.explanation",
+          "difficulty": "medium"
+        },
+        {
+          "id": "b02-q5",
+          "type": "multiple",
+          "question": "block.quiz.q5.question",
+          "options": ["block.quiz.q5.opt1", "block.quiz.q5.opt2", "block.quiz.q5.opt3"],
+          "correctAnswer": ["block.quiz.q5.opt1", "block.quiz.q5.opt3"],
+          "explanation": "block.quiz.q5.explanation",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    "blockchain-03": {
+      "moduleId": "blockchain-03",
+      "title": "blockchain.quiz.title",
+      "passingScore": 60,
+      "questions": [
+        {
+          "id": "bc03-q1",
+          "type": "single",
+          "question": "blockchain.quiz.q1.question",
+          "options": ["blockchain.quiz.q1.opt1", "blockchain.quiz.q1.opt2", "blockchain.quiz.q1.opt3", "blockchain.quiz.q1.opt4"],
+          "correctAnswer": "blockchain.quiz.q1.opt2",
+          "explanation": "blockchain.quiz.q1.explanation",
+          "difficulty": "easy"
+        },
+        {
+          "id": "bc03-q2",
+          "type": "boolean",
+          "question": "blockchain.quiz.q2.question",
+          "correctAnswer": "true",
+          "explanation": "blockchain.quiz.q2.explanation",
+          "difficulty": "easy"
+        },
+        {
+          "id": "bc03-q3",
+          "type": "single",
+          "question": "blockchain.quiz.q3.question",
+          "options": ["blockchain.quiz.q3.opt1", "blockchain.quiz.q3.opt2", "blockchain.quiz.q3.opt3"],
+          "correctAnswer": "blockchain.quiz.q3.opt1",
+          "explanation": "blockchain.quiz.q3.explanation",
+          "difficulty": "medium"
+        },
+        {
+          "id": "bc03-q4",
+          "type": "single",
+          "question": "blockchain.quiz.q4.question",
+          "options": ["blockchain.quiz.q4.opt1", "blockchain.quiz.q4.opt2", "blockchain.quiz.q4.opt3", "blockchain.quiz.q4.opt4"],
+          "correctAnswer": "blockchain.quiz.q4.opt4",
+          "explanation": "blockchain.quiz.q4.explanation",
+          "difficulty": "medium"
+        },
+        {
+          "id": "bc03-q5",
+          "type": "multiple",
+          "question": "blockchain.quiz.q5.question",
+          "options": ["blockchain.quiz.q5.opt1", "blockchain.quiz.q5.opt2", "blockchain.quiz.q5.opt3", "blockchain.quiz.q5.opt4"],
+          "correctAnswer": ["blockchain.quiz.q5.opt1", "blockchain.quiz.q5.opt2", "blockchain.quiz.q5.opt3"],
+          "explanation": "blockchain.quiz.q5.explanation",
+          "difficulty": "hard"
+        }
+      ]
+    }
+  }
+}

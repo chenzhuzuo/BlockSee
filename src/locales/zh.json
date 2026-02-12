@@ -1,0 +1,371 @@
+{
+  "app": {
+    "title": "BlockSee",
+    "slogan": "看得懂的区块链",
+    "description": "通过交互式可视化理解区块链核心机制"
+  },
+  "nav": {
+    "home": "首页",
+    "modules": "模块"
+  },
+  "modules": {
+    "all": "所有模块",
+    "comingSoon": "即将推出"
+  },
+  "home": {
+    "heroTitle": "BlockSee",
+    "heroSubtitle": "看得懂的区块链",
+    "conceptMap": "概念地图",
+    "startExperiment": "开始实验",
+    "comingSoon": "即将推出"
+  },
+  "hash": {
+    "title": "Hash 函数",
+    "description": "理解数字指纹原理",
+    "inputPlaceholder": "输入任意文本...",
+    "tryIt": "试一试",
+    "clear": "清除",
+    "random": "随机",
+    "avalancheEffect": "雪崩效应",
+    "avalancheDesc": "改一个字符，Hash 完全不同",
+    "explanation1": "Hash 函数像碎纸机，把任意数据变成固定长度的指纹",
+    "explanation2": "相同输入永远产生相同输出，但反向计算几乎不可能",
+    "explanation3": "雪崩效应意味着输入的微小变化会导致输出的巨大变化"
+  },
+  "blockchain": {
+    "title": "区块链结构",
+    "description": "理解去中心化账本的链式连接",
+    "addBlock": "添加区块",
+    "tamper": "尝试篡改",
+    "reset": "重置",
+    "explanation1": "每个区块包含前一个区块的 Hash，形成不可篡改的链",
+    "explanation2": "篡改任何区块会导致后续所有区块 Hash 不匹配",
+    "explanation3": "这保证了数据完整性和不可篡改性"
+  },
+  "mining": {
+    "title": "PoW 挖矿",
+    "description": "体验工作量证明挖矿过程",
+    "startMining": "开始挖矿",
+    "stopMining": "停止挖矿",
+    "difficulty": "难度（前导零）",
+    "attempts": "尝试次数",
+    "timeElapsed": "已用时间",
+    "found": "找到区块！",
+    "explanation1": "挖矿就是不断尝试不同的 nonce，直到找到符合难度要求的 Hash",
+    "explanation2": "难度越高，需要的尝试次数越多，算力要求越高",
+    "explanation3": "第一个找到正确 Hash 的矿工获得记账权和区块奖励"
+  },
+  "progress": {
+    "title": "学习进度",
+    "completed": "已完成",
+    "inProgress": "学习中",
+    "notStarted": "未开始",
+    "continue": "继续学习",
+    "timeSpent": "学习时长",
+    "quizScore": "测验成绩",
+    "bestScore": "最佳成绩",
+    "retakeQuiz": "重新测验",
+    "completeFirst": "请先完成前置模块",
+    "totalProgress": "总体进度",
+    "modules": "模块",
+    "achievements": "成就"
+  },
+  "quiz": {
+    "title": "知识测验",
+    "submit": "提交答案",
+    "next": "下一题",
+    "prev": "上一题",
+    "result": "测验结果",
+    "passed": "恭喜通过！",
+    "failed": "未达到及格线",
+    "score": "得分",
+    "passingScore": "及格分",
+    "retake": "重新测验",
+    "review": "查看答案",
+    "timeRemaining": "剩余时间",
+    "timeSpent": "用时",
+    "questionsCount": "题数",
+    "correct": "正确",
+    "incorrect": "错误",
+    "question": "题目",
+    "answered": "已答",
+    "answerAllWarning": "请回答所有问题后再提交",
+    "yes": "是",
+    "no": "否",
+    "yourAnswer": "你的答案",
+    "correctAnswer": "正确答案",
+    "explanation": "解释",
+    "difficulty": {
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "困难"
+    },
+    "_locale": "zh",
+    "hash": {
+      "quiz": {
+        "title": "Hash 知识测验",
+        "q1": {
+          "question": "Hash 函数的主要特点是什么？",
+          "opt1": "可逆加密",
+          "opt2": "固定长度输出、雪崩效应、单向不可逆",
+          "opt3": "无限长度输出",
+          "opt4": "双向转换",
+          "explanation": "Hash 的三大核心特性是固定长度输出、雪崩效应和单向不可逆性。"
+        },
+        "q2": {
+          "question": "相同输入永远产生相同 Hash 输出吗？",
+          "explanation": "Hash 函数是确定性的，相同输入永远产生相同输出。"
+        },
+        "q3": {
+          "question": "雪崩效应是指什么？",
+          "opt1": "Hash 值越来越大",
+          "opt2": "Hash 值越来越小",
+          "opt3": "输入微小变化导致输出完全不同",
+          "explanation": "雪崩效应是指输入的微小变化会导致输出的完全不同。"
+        },
+        "q4": {
+          "question": "能否从 Hash 值反推出原始输入？",
+          "opt1": "不能，Hash 是单向的",
+          "opt2": "可以，通过反向计算",
+          "opt3": "可以，通过暴力破解",
+          "opt4": "可以，通过量子计算",
+          "explanation": "Hash 是单向函数，无法从输出反推出输入。"
+        },
+        "q5": {
+          "question": "Hash 在区块链中的哪些应用场景？",
+          "opt1": "数据完整性验证",
+          "opt2": "区块链接",
+          "opt3": "工作量证明",
+          "opt4": "数据加密",
+          "explanation": "Hash 用于数据完整性验证、区块链接和工作量证明，但不是用于加密。"
+        }
+      }
+    },
+    "block": {
+      "quiz": {
+        "title": "区块知识测验",
+        "q1": {
+          "question": "区块头中不包含以下哪个字段？",
+          "opt1": "版本号",
+          "opt2": "交易数据",
+          "opt3": "时间戳",
+          "opt4": "Merkle Root",
+          "explanation": "交易数据存储在区块体中，不在区块头。"
+        },
+        "q2": {
+          "question": "Merkle Root 的作用是什么？",
+          "opt1": "高效验证交易完整性",
+          "opt2": "增加区块大小",
+          "opt3": "加密交易数据",
+          "explanation": "Merkle Root 用于高效验证所有交易的完整性。"
+        },
+        "q3": {
+          "question": "区块中的 Nonce 值是固定的吗？",
+          "explanation": "Nonce 是矿工在挖矿过程中不断变化的数值。"
+        },
+        "q4": {
+          "question": "比特币区块的平均生成时间是多少？",
+          "opt1": "约 10 分钟",
+          "opt2": "约 1 分钟",
+          "opt3": "约 1 小时",
+          "opt4": "约 1 秒",
+          "explanation": "比特币区块平均每 10 分钟生成一个。"
+        },
+        "q5": {
+          "question": "挖矿难度调整的目的是什么？",
+          "opt1": "维持稳定的区块生成时间",
+          "opt2": "增加区块奖励",
+          "opt3": "减少交易费用",
+          "explanation": "难度调整旨在维持约 10 分钟的区块生成时间。"
+        }
+      }
+    },
+    "blockchain": {
+      "quiz": {
+        "title": "区块链知识测验",
+        "q1": {
+          "question": "区块链的核心特征是什么？",
+          "opt1": "中心化管理",
+          "opt2": "去中心化、不可篡改、透明",
+          "opt3": "私密交易",
+          "opt4": "高速交易",
+          "explanation": "区块链的核心特征是去中心化、不可篡改和透明性。"
+        },
+        "q2": {
+          "question": "修改一个区块的数据会影响后续所有区块吗？",
+          "explanation": "由于区块通过 Hash 链接，修改一个区块会影响所有后续区块。"
+        },
+        "q3": {
+          "question": "什么是 51% 攻击？",
+          "opt1": "控制多数算力篡改区块链",
+          "opt2": "窃取 51% 的比特币",
+          "opt3": "关闭 51% 的节点",
+          "explanation": "51% 攻击是指控制超过 50% 的算力来篡改区块链。"
+        },
+        "q4": {
+          "question": "区块链不可篡改的根本原因是什么？",
+          "opt1": "Hash 链式链接 + 分布式共识",
+          "opt2": "加密算法",
+          "opt3": "中心化服务器",
+          "opt4": "法律保护",
+          "explanation": "不可篡改性来自 Hash 链式链接和分布式共识机制。"
+        },
+        "q5": {
+          "question": "区块链技术的优势包括？",
+          "opt1": "去信任化",
+          "opt2": "抗审查",
+          "opt3": "数据透明",
+          "opt4": "高速处理",
+          "explanation": "区块链的优势是去信任化、抗审查和数据透明，但不包括高速处理。"
+        }
+      }
+    }
+  },
+  "share": {
+    "title": "分享我的成就",
+    "weibo": "分享到微博",
+    "copyLink": "复制链接",
+    "copied": "已复制！",
+    "downloadImage": "下载图片",
+    "minutes": "分钟",
+    "completed": "已完成",
+    "quizScore": "测验成绩",
+    "achievementText": "我在 BlockSee 完成了 {module} 学习，掌握了 {concept}！",
+    "challengeText": "来挑战我！看你能多快掌握区块链核心概念。"
+  },
+  "achievements": {
+    "title": "成就系统",
+    "firstModule": "初学者",
+    "firstModuleDesc": "完成第一个学习模块",
+    "perfectScore": "满分王者",
+    "perfectScoreDesc": "测验获得满分",
+    "speedLearner": "速学者",
+    "speedLearnerDesc": "在 30 分钟内完成 3 个核心模块",
+    "allModules": "区块链专家",
+    "allModulesDesc": "完成所有核心模块学习",
+    "quizMaster": "测验大师",
+    "quizMasterDesc": "在所有测验中获得 80% 以上成绩",
+    "persistent": "坚持不懈",
+    "persistentDesc": "连续 7 天学习",
+    "explorer": "探索者",
+    "explorerDesc": "尝试所有实验模块"
+  },
+  "crypto": {
+    "title": "非对称加密",
+    "description": "理解公钥、私钥和数字签名",
+    "comingSoon": "即将推出"
+  },
+  "transaction": {
+    "title": "交易流程",
+    "description": "从交易发起到上链确认",
+    "comingSoon": "即将推出"
+  },
+  "wallet": {
+    "title": "钱包原理",
+    "description": "助记词、私钥和地址",
+    "comingSoon": "即将推出"
+  },
+  "experiments": {
+    "hashBlock": {
+      "title": "区块链不可篡改实验",
+      "subtitle": "理解「为什么改了数据，没人承认」",
+      "description": "Hash 雪崩效应 + 区块链链式结构 + 多节点共识",
+      "whatYouDid": "你刚刚做了什么？",
+      "whatHappened": "发生了什么？",
+      "why": "为什么会这样？",
+      "realWorldMeaning": "现实中意味着什么？",
+      "commonMisconceptions": "常见误区",
+      "riskWarning": "风险提示",
+      "explanationWhatYouDid": "你修改了某个区块的数据，观察到了哈希值的变化以及后续区块的连锁反应。",
+      "explanationWhatHappened": "当前区块的哈希值立即改变，由于后续区块存储了当前区块的哈希值作为 prevHash，因此所有后续区块的哈希值也都发生了变化。",
+      "explanationWhy": "因为哈希函数具有雪崩效应 — 输入数据的任何微小变化都会导致输出完全不同。区块通过 prevHash 相互链接，形成一条链。修改任何数据都会破坏这条链的完整性。",
+      "explanationRealWorld": "在真实区块链中，如果你篡改了某个区块的数据，该区块的哈希值会改变，但后续区块仍然存储着旧的哈希值。网络中的其他节点会验证这个不匹配并拒绝承认你修改后的链。这就是「不可篡改」的真正含义 — 不是不能改，而是改了没人认。",
+      "misconception1": "❌ 区块链是完全不可修改的",
+      "misconception1Fix": "✅ 区块链可以修改，但修改后的数据不会被网络其他节点接受（除非你控制了 51% 以上的算力/权益）",
+      "misconception2": "❌ 以前的交易记录可以删除",
+      "misconception2Fix": "✅ 一旦数据上链，就无法删除或修改，因为所有后续区块都依赖于它",
+      "riskText": "真实区块链中，篡改数据需要控制多数算力（PoW）或权益（PoS），成本极其高昂。这也是为什么区块链被认为是安全的原因。",
+      "addBlock": "添加区块",
+      "reset": "重置",
+      "tamper": "尝试篡改",
+      "data": "数据",
+      "hash": "哈希值",
+      "prevHash": "前一区块哈希",
+      "index": "区块编号",
+      "nodeView": "节点视图",
+      "powMode": "PoW 模式",
+      "posMode": "PoS 模式",
+      "consensusSuccess": "共识成功",
+      "consensusFailed": "共识失败"
+    },
+    "amm": {
+      "title": "DEX 定价曲线实验",
+      "subtitle": "理解「为什么你一买就涨，一卖就跌」",
+      "description": "AMM 定价机制（x * y = k）+ 滑点 + 无常损失",
+      "whatYouDid": "你刚刚做了什么？",
+      "whatHappened": "发生了什么？",
+      "why": "为什么会这样？",
+      "realWorldMeaning": "现实中意味着什么？",
+      "commonMisconceptions": "常见误区",
+      "riskWarning": "风险提示",
+      "explanationWhatYouDid": "你在 AMM 池中进行了代币交易，观察到了价格变化和滑点。",
+      "explanationWhatHappened": "当你买入 Token A 时，池中 Token A 减少，Token B 增加，导致 Token A 价格上涨。卖出时则相反。交易量越大，价格偏离越明显。",
+      "explanationWhy": "AMM 使用恒定乘积公式 x * y = k。x 和 y 分别是两种代币的储备量，k 是常数。当你改变其中一种代币的数量时，另一种必须相应变化以保持 k 不变。这就是为什么你的交易本身就会改变价格。",
+      "explanationRealWorld": "在 Uniswap 等 DEX 中，没有订单簿，价格由算法根据池中代币比例实时计算。你的交易对手是「池子」而不是其他用户。大额交易会显著影响价格，这就是为什么说「你的交易即是价格变化本身」。",
+      "misconception1": "❌ DEX 的价格来自交易所",
+      "misconception1Fix": "✅ DEX 的价格由池中代币比例实时计算，套利者会将其与其他交易所对齐",
+      "misconception2": "❌ 交易不会影响价格",
+      "misconception2Fix": "✅ 在 AMM 中，你的交易本身就会改变价格（这就是滑点）",
+      "misconception3": "❌ 提供流动性稳赚不赔",
+      "misconception3Fix": "✅ 提供流动性面临无常损失风险 — 当价格偏离时，你的资产可能还不如持有代币本身",
+      "riskText": "真实 DEX 中，滑点可能导致你支付更高的实际价格。无常损失可能导致 LP 持有者损失资产。大额交易前务必检查滑点容忍度。",
+      "buy": "买入",
+      "sell": "卖出",
+      "tradeAmount": "交易数量",
+      "currentPrice": "当前价格",
+      "slippage": "滑点",
+      "lpHoldings": "LP 持仓变化",
+      "tokenA": "Token A",
+      "tokenB": "Token B",
+      "whaleBuy": "巨鲸买入",
+      "whaleSell": "巨鲸砸盘",
+      "whyPriceMove": "为什么你一买就涨？",
+      "demoTradeIsPrice": "你的交易即是价格变化本身"
+    },
+    "liquidation": {
+      "title": "杠杆 & 爆仓模拟器",
+      "subtitle": "理解「小波动也能让你归零」",
+      "description": "杠杆倍数 + 清算线 + 价格波动模拟",
+      "whatYouDid": "你刚刚做了什么？",
+      "whatHappened": "发生了什么？",
+      "why": "为什么会这样？",
+      "realWorldMeaning": "现实中意味着什么？",
+      "commonMisconceptions": "常见误区",
+      "riskWarning": "风险提示",
+      "explanationWhatYouDid": "你开了一个杠杆仓位，设置了保证金和杠杆倍数，然后观察价格波动对你的影响。",
+      "explanationWhatHappened": "当价格朝不利方向移动时，你的保证金余额开始减少。当余额低于清算线时，你的仓位被强制平仓，余额归零。",
+      "explanationWhy": "杠杆放大了你的收益，也放大了你的风险。10 倍杠杆意味着价格每波动 1%，你的实际收益或损失是 10%。当亏损超过你的保证金时，交易所会强制平仓以保护借出的资金。",
+      "explanationRealWorld": "在真实交易所中，开杠杆仓位时，你从交易所借入资金。如果价格朝不利方向波动，你的保证金被用来偿还借款。当保证金低于维持保证金要求时，交易所会强制平仓（爆仓），你失去所有保证金。",
+      "misconception1": "❌ 高杠杆 = 高收益",
+      "misconception1Fix": "✅ 高杠杆 = 高风险。小波动就能爆仓，你可能在价格反弹前就已归零",
+      "misconception2": "❌ 价格总会回来，只是浮亏",
+      "misconception2Fix": "✅ 杠杆仓位会在价格反弹前就被强制平仓，浮亏变成实亏",
+      "misconception3": "❌ 设置止损就能避免爆仓",
+      "misconception3Fix": "✅ 高波动时，止损可能因为滑点而未能执行，或者价格瞬间击穿清算线",
+      "riskText": "⚠️ 真实加密货币交易中，杠杆交易风险极高。大多数新手在爆仓中亏掉所有本金。如果你是新手，请避免使用杠杆，或仅使用极低倍数（如 2-3 倍）。",
+      "long": "做多",
+      "short": "做空",
+      "leverage": "杠杆倍数",
+      "collateral": "保证金",
+      "liquidationPrice": "清算价格",
+      "currentPrice": "当前价格",
+      "pnl": "未实现盈亏",
+      "marginRemaining": "剩余保证金",
+      "openPosition": "开仓",
+      "closePosition": "平仓",
+      "simulatePrice": "模拟价格波动",
+      "liquidated": "已爆仓！",
+      "priceSimulation": "价格模拟"
+    }
+  }
+}

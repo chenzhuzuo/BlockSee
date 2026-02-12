@@ -1,0 +1,371 @@
+{
+  "app": {
+    "title": "BlockSee",
+    "slogan": "Making Crypto Concepts Tangible",
+    "description": "Understanding blockchain through interactive visualizations"
+  },
+  "nav": {
+    "home": "Home",
+    "modules": "Modules"
+  },
+  "modules": {
+    "all": "All Modules",
+    "comingSoon": "Coming Soon"
+  },
+  "home": {
+    "heroTitle": "BlockSee",
+    "heroSubtitle": "Making Crypto Concepts Tangible",
+    "conceptMap": "Concept Map",
+    "startExperiment": "Start Experiment",
+    "comingSoon": "Coming Soon"
+  },
+  "hash": {
+    "title": "Hash Functions",
+    "description": "Understanding digital fingerprints in cryptography",
+    "inputPlaceholder": "Enter any text...",
+    "tryIt": "Try It",
+    "clear": "Clear",
+    "random": "Random",
+    "avalancheEffect": "Avalanche Effect",
+    "avalancheDesc": "Change one character, hash completely changes",
+    "explanation1": "A hash function is like a shredder that turns any data into a fixed-length fingerprint",
+    "explanation2": "Same input always produces the same output, but reverse calculation is nearly impossible",
+    "explanation3": "The avalanche effect means tiny input changes cause massive output changes"
+  },
+  "blockchain": {
+    "title": "Blockchain Structure",
+    "description": "Understanding the chain of decentralized ledger",
+    "addBlock": "Add Block",
+    "tamper": "Try Tampering",
+    "reset": "Reset",
+    "explanation1": "Each block contains the hash of the previous block, forming an immutable chain",
+    "explanation2": "Tampering with any block causes hash mismatches in all subsequent blocks",
+    "explanation3": "This guarantees data integrity and immutability"
+  },
+  "mining": {
+    "title": "PoW Mining",
+    "description": "Experience the proof-of-work mining process",
+    "startMining": "Start Mining",
+    "stopMining": "Stop Mining",
+    "difficulty": "Difficulty (Leading Zeros)",
+    "attempts": "Attempts",
+    "timeElapsed": "Time Elapsed",
+    "found": "Block Found!",
+    "explanation1": "Mining is trying different nonces until finding a hash that meets difficulty requirements",
+    "explanation2": "Higher difficulty means more attempts required and more computational power",
+    "explanation3": "The first miner to find the correct hash gets the accounting right and block reward"
+  },
+  "progress": {
+    "title": "Learning Progress",
+    "completed": "Completed",
+    "inProgress": "In Progress",
+    "notStarted": "Not Started",
+    "continue": "Continue Learning",
+    "timeSpent": "Time Spent",
+    "quizScore": "Quiz Score",
+    "bestScore": "Best Score",
+    "retakeQuiz": "Retake Quiz",
+    "completeFirst": "Complete prerequisite modules first",
+    "totalProgress": "Overall Progress",
+    "modules": "Modules",
+    "achievements": "Achievements"
+  },
+  "quiz": {
+    "title": "Quiz",
+    "submit": "Submit Answers",
+    "next": "Next",
+    "prev": "Previous",
+    "result": "Quiz Results",
+    "passed": "Congratulations, you passed!",
+    "failed": "Below passing score",
+    "score": "Score",
+    "passingScore": "Passing Score",
+    "retake": "Retake Quiz",
+    "review": "Review Answers",
+    "timeRemaining": "Time Remaining",
+    "timeSpent": "Time",
+    "questionsCount": "Questions",
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "question": "Question",
+    "answered": "Answered",
+    "answerAllWarning": "Please answer all questions before submitting",
+    "yes": "True",
+    "no": "False",
+    "yourAnswer": "Your Answer",
+    "correctAnswer": "Correct Answer",
+    "explanation": "Explanation",
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "_locale": "en",
+    "hash": {
+      "quiz": {
+        "title": "Hash Knowledge Quiz",
+        "q1": {
+          "question": "What are the key characteristics of a hash function?",
+          "opt1": "Reversible encryption",
+          "opt2": "Fixed output length, avalanche effect, one-way",
+          "opt3": "Unlimited output length",
+          "opt4": "Two-way conversion",
+          "explanation": "Hash functions have three core characteristics: fixed output length, avalanche effect, and one-way operation."
+        },
+        "q2": {
+          "question": "Does the same input always produce the same hash output?",
+          "explanation": "Hash functions are deterministic - same input always produces same output."
+        },
+        "q3": {
+          "question": "What is the avalanche effect?",
+          "opt1": "Hash values get larger",
+          "opt2": "Hash values get smaller",
+          "opt3": "Small input changes cause completely different output",
+          "explanation": "The avalanche effect means that tiny changes in input cause massive changes in output."
+        },
+        "q4": {
+          "question": "Can you reverse a hash to get the original input?",
+          "opt1": "No, hash is one-way",
+          "opt2": "Yes, by reverse calculation",
+          "opt3": "Yes, by brute force",
+          "opt4": "Yes, by quantum computing",
+          "explanation": "Hash functions are one-way - you cannot reverse the output to get the input."
+        },
+        "q5": {
+          "question": "What are some use cases of hash in blockchain?",
+          "opt1": "Data integrity verification",
+          "opt2": "Block linking",
+          "opt3": "Proof of work",
+          "opt4": "Data encryption",
+          "explanation": "Hash is used for data integrity verification, block linking, and proof of work, but not for encryption."
+        }
+      }
+    },
+    "block": {
+      "quiz": {
+        "title": "Block Knowledge Quiz",
+        "q1": {
+          "question": "Which field is NOT included in the block header?",
+          "opt1": "Version",
+          "opt2": "Transaction data",
+          "opt3": "Timestamp",
+          "opt4": "Merkle Root",
+          "explanation": "Transaction data is stored in the block body, not the header."
+        },
+        "q2": {
+          "question": "What is the purpose of Merkle Root?",
+          "opt1": "Efficient transaction integrity verification",
+          "opt2": "Increase block size",
+          "opt3": "Encrypt transaction data",
+          "explanation": "Merkle Root allows efficient verification of all transaction integrity."
+        },
+        "q3": {
+          "question": "Is the Nonce value in a block fixed?",
+          "explanation": "Nonce is a value that miners constantly change during the mining process."
+        },
+        "q4": {
+          "question": "What is the average block generation time in Bitcoin?",
+          "opt1": "Approximately 10 minutes",
+          "opt2": "Approximately 1 minute",
+          "opt3": "Approximately 1 hour",
+          "opt4": "Approximately 1 second",
+          "explanation": "Bitcoin blocks are generated approximately every 10 minutes."
+        },
+        "q5": {
+          "question": "What is the purpose of mining difficulty adjustment?",
+          "opt1": "Maintain stable block generation time",
+          "opt2": "Increase block reward",
+          "opt3": "Reduce transaction fees",
+          "explanation": "Difficulty adjustment aims to maintain approximately 10-minute block generation time."
+        }
+      }
+    },
+    "blockchain": {
+      "quiz": {
+        "title": "Blockchain Knowledge Quiz",
+        "q1": {
+          "question": "What are the core characteristics of blockchain?",
+          "opt1": "Centralized management",
+          "opt2": "Decentralized, immutable, transparent",
+          "opt3": "Private transactions",
+          "opt4": "High-speed transactions",
+          "explanation": "Blockchain's core characteristics are decentralization, immutability, and transparency."
+        },
+        "q2": {
+          "question": "Does modifying one block affect all subsequent blocks?",
+          "explanation": "Due to hash linking, modifying one block affects all subsequent blocks."
+        },
+        "q3": {
+          "question": "What is a 51% attack?",
+          "opt1": "Controlling majority hash power to tamper with blockchain",
+          "opt2": "Stealing 51% of bitcoins",
+          "opt3": "Shutting down 51% of nodes",
+          "explanation": "A 51% attack involves controlling over 50% of hash power to tamper with the blockchain."
+        },
+        "q4": {
+          "question": "What is the fundamental reason blockchain is immutable?",
+          "opt1": "Hash chain linking + distributed consensus",
+          "opt2": "Encryption algorithms",
+          "opt3": "Centralized servers",
+          "opt4": "Legal protection",
+          "explanation": "Immutability comes from hash chain linking and distributed consensus mechanisms."
+        },
+        "q5": {
+          "question": "What are the advantages of blockchain technology?",
+          "opt1": "Trustless",
+          "opt2": "Censorship resistant",
+          "opt3": "Data transparency",
+          "opt4": "High-speed processing",
+          "explanation": "Blockchain advantages include trustless operation, censorship resistance, and data transparency, but not high-speed processing."
+        }
+      }
+    }
+  },
+  "share": {
+    "title": "Share My Achievement",
+    "weibo": "Share to Weibo",
+    "copyLink": "Copy Link",
+    "copied": "Copied!",
+    "downloadImage": "Download Image",
+    "minutes": "min",
+    "completed": "Completed",
+    "quizScore": "Quiz Score",
+    "achievementText": "I just completed {module} on BlockSee and mastered {concept}!",
+    "challengeText": "Challenge me! See how fast you can master blockchain concepts."
+  },
+  "achievements": {
+    "title": "Achievements",
+    "firstModule": "Beginner",
+    "firstModuleDesc": "Complete your first learning module",
+    "perfectScore": "Perfect Score",
+    "perfectScoreDesc": "Get a perfect score on a quiz",
+    "speedLearner": "Speed Learner",
+    "speedLearnerDesc": "Complete 3 core modules within 30 minutes",
+    "allModules": "Blockchain Expert",
+    "allModulesDesc": "Complete all core learning modules",
+    "quizMaster": "Quiz Master",
+    "quizMasterDesc": "Score above 80% on all quizzes",
+    "persistent": "Persistent",
+    "persistentDesc": "Study for 7 consecutive days",
+    "explorer": "Explorer",
+    "explorerDesc": "Try all experiment modules"
+  },
+  "crypto": {
+    "title": "Asymmetric Encryption",
+    "description": "Understanding public keys, private keys and digital signatures",
+    "comingSoon": "Coming Soon"
+  },
+  "transaction": {
+    "title": "Transaction Flow",
+    "description": "From transaction initiation to on-chain confirmation",
+    "comingSoon": "Coming Soon"
+  },
+  "wallet": {
+    "title": "Wallet Principles",
+    "description": "Mnemonic phrases, private keys and addresses",
+    "comingSoon": "Coming Soon"
+  },
+  "experiments": {
+    "hashBlock": {
+      "title": "Blockchain Immutability Experiment",
+      "subtitle": "Understanding why tampered data is rejected",
+      "description": "Hash avalanche effect + blockchain structure + multi-node consensus",
+      "whatYouDid": "What did you just do?",
+      "whatHappened": "What happened?",
+      "why": "Why did this happen?",
+      "realWorldMeaning": "What does this mean in reality?",
+      "commonMisconceptions": "Common Misconceptions",
+      "riskWarning": "Risk Warning",
+      "explanationWhatYouDid": "You modified data in a block and observed the hash changes and cascading effects on subsequent blocks.",
+      "explanationWhatHappened": "The current block's hash immediately changed. Since subsequent blocks store the current block's hash as prevHash, all subsequent block hashes also changed.",
+      "explanationWhy": "Because hash functions have the avalanche effect - any tiny change in input causes completely different output. Blocks are linked through prevHash, forming a chain. Modifying any data breaks the chain's integrity.",
+      "explanationRealWorld": "In real blockchains, if you tamper with a block's data, its hash changes, but subsequent blocks still store the old hash. Other nodes in the network verify this mismatch and reject your modified chain. This is the true meaning of 'immutable' - not that you can't change it, but that changed data won't be accepted.",
+      "misconception1": "❌ Blockchain is completely unmodifiable",
+      "misconception1Fix": "✅ Blockchain can be modified, but modified data won't be accepted by other nodes (unless you control 51%+ hash power/stake)",
+      "misconception2": "❌ Past transaction records can be deleted",
+      "misconception2Fix": "✅ Once data is on-chain, it cannot be deleted or modified because all subsequent blocks depend on it",
+      "riskText": "In real blockchains, tampering with data requires controlling majority hash power (PoW) or stake (PoS), which is extremely costly. This is why blockchain is considered secure.",
+      "addBlock": "Add Block",
+      "reset": "Reset",
+      "tamper": "Try Tampering",
+      "data": "Data",
+      "hash": "Hash",
+      "prevHash": "Previous Hash",
+      "index": "Block Index",
+      "nodeView": "Node View",
+      "powMode": "PoW Mode",
+      "posMode": "PoS Mode",
+      "consensusSuccess": "Consensus Success",
+      "consensusFailed": "Consensus Failed"
+    },
+    "amm": {
+      "title": "DEX Pricing Curve Experiment",
+      "subtitle": "Understanding why prices move when you trade",
+      "description": "AMM pricing mechanism (x * y = k) + slippage + impermanent loss",
+      "whatYouDid": "What did you just do?",
+      "whatHappened": "What happened?",
+      "why": "Why did this happen?",
+      "realWorldMeaning": "What does this mean in reality?",
+      "commonMisconceptions": "Common Misconceptions",
+      "riskWarning": "Risk Warning",
+      "explanationWhatYouDid": "You traded tokens in an AMM pool and observed price changes and slippage.",
+      "explanationWhatHappened": "When you buy Token A, Token A decreases in the pool while Token B increases, causing Token A's price to rise. The opposite happens when selling. Larger trades cause more significant price deviations.",
+      "explanationWhy": "AMM uses the constant product formula x * y = k. x and y are the reserves of two tokens, and k is a constant. When you change the quantity of one token, the other must change accordingly to maintain k. This is why your trade itself changes the price.",
+      "explanationRealWorld": "In DEXs like Uniswap, there's no order book. Prices are calculated algorithmically based on token ratios in the pool. Your counterparty is the 'pool', not other users. Large trades significantly affect prices - this is why 'your trade is the price change itself'.",
+      "misconception1": "❌ DEX prices come from exchanges",
+      "misconception1Fix": "✅ DEX prices are calculated from pool token ratios; arbitrageurs align them with other exchanges",
+      "misconception2": "❌ Trading doesn't affect price",
+      "misconception2Fix": "✅ In AMM, your trade itself changes the price (this is slippage)",
+      "misconception3": "❌ Providing liquidity is risk-free profit",
+      "misconception3Fix": "✅ Providing liquidity faces impermanent loss risk - when prices diverge, your assets may be worth less than holding the tokens themselves",
+      "riskText": "In real DEXs, slippage may cause you to pay a higher actual price. Impermanent loss can cause LP holders to lose value. Always check slippage tolerance before large trades.",
+      "buy": "Buy",
+      "sell": "Sell",
+      "tradeAmount": "Trade Amount",
+      "currentPrice": "Current Price",
+      "slippage": "Slippage",
+      "lpHoldings": "LP Holdings Change",
+      "tokenA": "Token A",
+      "tokenB": "Token B",
+      "whaleBuy": "Whale Buy",
+      "whaleSell": "Whale Sell",
+      "whyPriceMove": "Why do prices move when you buy?",
+      "demoTradeIsPrice": "Your trade is the price change itself"
+    },
+    "liquidation": {
+      "title": "Leverage & Liquidation Simulator",
+      "subtitle": "Understanding how small fluctuations can wipe you out",
+      "description": "Leverage multiplier + liquidation line + price fluctuation simulation",
+      "whatYouDid": "What did you just do?",
+      "whatHappened": "What happened?",
+      "why": "Why did this happen?",
+      "realWorldMeaning": "What does this mean in reality?",
+      "commonMisconceptions": "Common Misconceptions",
+      "riskWarning": "Risk Warning",
+      "explanationWhatYouDid": "You opened a leverage position, set collateral and leverage multiplier, then observed the effect of price fluctuations.",
+      "explanationWhatHappened": "When price moves unfavorably, your collateral balance starts decreasing. When the balance falls below the liquidation line, your position is forcibly closed and the balance goes to zero.",
+      "explanationWhy": "Leverage amplifies your gains and also your risks. 10x leverage means every 1% price movement results in 10% gain or loss. When losses exceed your collateral, the exchange forcibly closes the position to protect the lent funds.",
+      "explanationRealWorld": "In real exchanges, when opening a leverage position, you borrow funds from the exchange. If price moves unfavorably, your collateral is used to repay the loan. When collateral falls below maintenance margin requirements, the exchange forcibly closes the position (liquidation), and you lose all your collateral.",
+      "misconception1": "❌ High leverage = high returns",
+      "misconception1Fix": "✅ High leverage = high risk. Small fluctuations can liquidate you; you may be wiped out before price recovers",
+      "misconception2": "❌ Price will always come back, it's just paper loss",
+      "misconception2Fix": "✅ Leverage positions get forcibly closed before price recovers; paper loss becomes real loss",
+      "misconception3": "❌ Setting stop-loss prevents liquidation",
+      "misconception3Fix": "✅ In high volatility, stop-loss may fail due to slippage, or price may instantaneously pierce the liquidation line",
+      "riskText": "⚠️ In real crypto trading, leverage trading is extremely risky. Most beginners lose their entire capital in liquidations. If you're a beginner, avoid leverage or use only very low multiples (e.g., 2-3x).",
+      "long": "Long",
+      "short": "Short",
+      "leverage": "Leverage",
+      "collateral": "Collateral",
+      "liquidationPrice": "Liquidation Price",
+      "currentPrice": "Current Price",
+      "pnl": "Unrealized PnL",
+      "marginRemaining": "Margin Remaining",
+      "openPosition": "Open Position",
+      "closePosition": "Close Position",
+      "simulatePrice": "Simulate Price",
+      "liquidated": "Liquidated!",
+      "priceSimulation": "Price Simulation"
+    }
+  }
+}
