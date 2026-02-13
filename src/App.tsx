@@ -44,6 +44,7 @@ const Blockchain03 = lazy(() => import('./pages/guides/Blockchain03'));
 const Mining04 = lazy(() => import('./pages/guides/Mining04'));
 const Halving05 = lazy(() => import('./pages/guides/Halving05'));
 const Keys06 = lazy(() => import('./pages/guides/Keys06'));
+const Bitcoin07 = lazy(() => import('./pages/guides/Bitcoin07'));
 const HashBlockLab = lazy(() => import('./pages/experiments/HashBlockLab'));
 const AMMLab = lazy(() => import('./pages/experiments/AMMLab'));
 const LiquidationLab = lazy(() => import('./pages/experiments/LiquidationLab'));
@@ -56,6 +57,7 @@ const moduleComponents: Record<string, React.LazyExoticComponent<() => JSX.Eleme
   'mining-04': Mining04,
   'halving-05': Halving05,
   'keys-06': Keys06,
+  'bitcoin-07': Bitcoin07,
   'hash-block': HashBlockLab,
   'amm': AMMLab,
   'liquidation': LiquidationLab

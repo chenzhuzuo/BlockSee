@@ -119,6 +119,26 @@
       "duration": "7 分钟",
       "prerequisites": ["halving-05"],
       "quiz": "keys-06"
+    },
+    {
+      "id": "bitcoin-07",
+      "path": "/bitcoin-07",
+      "category": "guide",
+      "order": 7,
+      "title": {
+        "zh": "比特币是什么？",
+        "en": "What is Bitcoin?"
+      },
+      "description": {
+        "zh": "理解数字货币的本质",
+        "en": "Understanding the essence of digital currency"
+      },
+      "icon": "Bitcoin",
+      "color": "from-orange-400 via-amber-400 to-yellow-500",
+      "difficulty": "beginner",
+      "duration": "8 分钟",
+      "prerequisites": ["keys-06"],
+      "quiz": "bitcoin-07"
     }
   ],
   "experiments": [

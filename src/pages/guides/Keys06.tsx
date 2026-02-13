@@ -172,10 +172,10 @@ export default function Keys06() {
                 重新探索
               </button>
               <Link
-                to="/"
+                to="/bitcoin-07"
                 className="px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-lg hover:opacity-90 transition-opacity flex items-center gap-2"
               >
-                完成所有教程
+                继续学习
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -666,7 +666,7 @@ export default function Keys06() {
           </div>
 
           <div className="text-sm text-gray-500">
-            公钥私钥 (06/06)
+            公钥私钥 (06/07)
           </div>
         </div>
       </div>

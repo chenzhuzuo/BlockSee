@@ -61,7 +61,9 @@
       "Bash(npm run dev:*)",
       "Bash(do lsof:*)",
       "Bash(grep:*)",
-      "Bash(git init:*)"
+      "Bash(git init:*)",
+      "Bash(git remote add origin:*)",
+      "Bash(git branch:*)"
     ]
   }
 }
