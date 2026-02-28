@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>挖矿是什么？理解工作量证明机制</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px 15px;
+        }
+        .container {
+            max-width: 677px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 8px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 4px solid #ff9800;
+        }
+        h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        p {
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .highlight-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .mining-steps {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        .step-item {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            align-items: center;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #ff9800, #f44336);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .step-text {
+            font-size: 17px;
+            color: #333;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #ff9800 0%, #f44336 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 35px;
+        }
+        .summary-box h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .summary-box p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 12px;
+        }
+        .summary-box p:last-child {
+            margin-bottom: 0;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .reward-breakdown {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        .reward-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .reward-item:last-child {
+            border-bottom: none;
+        }
+        .reward-label {
+            font-weight: bold;
+            color: #ff9800;
+            font-size: 16px;
+        }
+        .reward-value {
+            color: #333;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>挖矿是什么？理解工作量证明机制</h1>
+
+        <p>"挖矿"这个词容易让人误解，以为真的要从地下挖出比特币。实际上，挖矿是<span class="highlight">争夺记账权</span>的过程，就像中彩票——谁先找到符合要求的Hash，谁就获得记账奖励。</p>
+
+        <h2>挖矿三步骤</h2>
+
+        <div class="mining-steps">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-text">收集交易，打包成区块</div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-text">不断改变随机数，计算Hash</div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-text">找到符合条件的Hash，广播区块</div>
+            </div>
+        </div>
+
+        <h2>为什么需要大量算力？</h2>
+
+        <div class="highlight-box">
+            <p><strong>💡 就像抽奖：</strong></p>
+            <p>假设要求"Hash必须以3个0开头"：</p>
+            <p>• 每次尝试的成功率约 <strong>1/16</strong></p>
+            <p>• 平均需要 <strong>16次</strong>尝试才能找到</p>
+            <p>比特币实际要求约19个0开头，概率是<strong>1/16^19</strong></p>
+            <p>所以需要天文数字级别的尝试次数！</p>
+        </div>
+
+        <h2>工作量证明的本质</h2>
+
+        <p>挖矿的本质是通过消耗真实算力和电力来证明工作量。这种机制有<span class="highlight">三个关键作用</span>：</p>
+
+        <div class="highlight-box">
+            <p>1. <strong>发行新币</strong>——新生成的比特币奖励给矿工</p>
+            <p>2. <strong>确认交易</strong>——把交易打包到区块链</p>
+            <p>3. <strong>保护网络</strong>——攻击者需要51%以上算力才能攻击</p>
+        </div>
+
+        <h2>矿工得到什么？</h2>
+
+        <p>成功挖到区块的矿工获得两部分收益：</p>
+
+        <div class="reward-breakdown">
+            <div class="reward-item">
+                <span class="reward-label">区块奖励</span>
+                <span class="reward-value">新生成的比特币（目前6.25枚）</span>
+            </div>
+            <div class="reward-item">
+                <span class="reward-label">交易手续费</span>
+                <span class="reward-value">区块内所有交易的费用</span>
+            </div>
+        </div>
+
+        <p style="margin-top: 15px;">这就是挖矿的收益来源。随着区块奖励减半，未来手续费将逐渐成为主要收益。</p>
+
+        <h2>为什么说"挖矿"而不是"铸造"？</h2>
+
+        <p>比特币不是由某个机构"铸造"的，而是通过<span class="highlight">数学竞争</span>产生的。任何人都可以参与挖矿，只要你：</p>
+
+        <div class="highlight-box">
+            <p>• 有挖矿硬件（ASIC矿机、GPU等）</p>
+            <p>• 连接到比特币网络</p>
+            <p>• 运行挖矿软件</p>
+            <p>• 找到符合难度要求的Hash</p>
+        </div>
+
+        <h2>难度调整机制</h2>
+
+        <p>比特币网络每2016个区块（约14天）调整一次难度，目标是保持平均10分钟出一个区块。如果算力增加，难度提高；算力减少，难度降低。这确保了比特币网络的稳定性。</p>
+
+        <div class="summary-box">
+            <h3>🎯 总结</h3>
+            <p>挖矿的本质是工作量证明：</p>
+            <p>• <strong>竞争记账权</strong>：找到符合难度要求的Hash</p>
+            <p>• <strong>消耗算力</strong>：需要大量计算尝试</p>
+            <p>• <strong>获得奖励</strong>：区块奖励 + 交易手续费</p>
+            <p>• <strong>保护网络</strong>：高算力成本防止攻击</p>
+            <p style="margin-top: 15px;">这种机制让比特币网络安全运行，但消耗巨大电力。接下来我们看看比特币如何控制发行速度。</p>
+        </div>
+    </div>
+</body>
+</html>

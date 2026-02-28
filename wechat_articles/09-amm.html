@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMM是什么？理解去中心化交易所的自动做市商</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px 15px;
+        }
+        .container {
+            max-width: 677px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 8px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 4px solid #8b5cf6;
+        }
+        h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        p {
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .highlight-box {
+            background: #f3e5f5;
+            border-left: 4px solid #8b5cf6;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .formula-box {
+            background: #fafafa;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: center;
+            border: 2px solid #8b5cf6;
+        }
+        .formula {
+            font-size: 32px;
+            font-weight: bold;
+            color: #8b5cf6;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .formula-desc {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+        }
+        .example-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            margin: 25px 0;
+        }
+        .reserve-display {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            margin: 20px 0;
+            color: white;
+        }
+        .reserve-item {
+            text-align: center;
+        }
+        .reserve-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .reserve-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .trade-flow {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        .trade-step {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #8b5cf6;
+        }
+        .trade-arrow {
+            font-size: 24px;
+            color: #8b5cf6;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .comparison-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+        .comparison-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+        .comparison-cell {
+            flex: 1;
+            text-align: center;
+        }
+        .comparison-label {
+            font-size: 16px;
+            color: #666;
+            text-align: left;
+        }
+        .comparison-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #8b5cf6 0%, #e91e63 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 35px;
+        }
+        .summary-box h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .summary-box p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 12px;
+        }
+        .summary-box p:last-child {
+            margin-bottom: 0;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .risk-warning {
+            background: #fff3f3;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AMM是什么？理解去中心化交易所的自动做市商</h1>
+
+        <p>在去中心化交易所（DEX）中，你可能会好奇：<span class="highlight">没有人工干预，价格是怎么形成的？</span>答案就是 AMM（Automated Market Maker，自动做市商）机制。</p>
+
+        <h2>核心原理：恒定乘积公式</h2>
+
+        <div class="formula-box">
+            <div class="formula">x × y = k</div>
+            <div class="formula-desc">
+                <p><strong>x</strong> = 代币 A 储备量</p>
+                <p><strong>y</strong> = 代币 B 储备量</p>
+                <p><strong>k</strong> = 恒定乘积（永远不变）</p>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <p><strong>💡 核心思想</strong></p>
+            <p>• 交易池中存入两种代币（例如 ETH 和 USDT）</p>
+            <p>• 乘积 <code>x × y</code> 始终保持不变</p>
+            <p>• 当用户用 ETH 买入 USDT 时，x 增加，y 减少</p>
+            <p>• 根据公式自动计算出成交价格</p>
+            <p>• 无需订单簿，价格实时连续</p>
+        </div>
+
+        <h2>实际交易流程演示</h2>
+
+        <div class="example-box">
+            <h3 style="text-align: center; margin-bottom: 20px;">初始状态</h3>
+            <div class="reserve-display">
+                <div class="reserve-item">
+                    <div class="reserve-label">ETH 储备</div>
+                    <div class="reserve-value">100</div>
+                </div>
+                <div style="font-size: 36px;">×</div>
+                <div class="reserve-item">
+                    <div class="reserve-label">USDT 储备</div>
+                    <div class="reserve-value">200,000</div>
+                </div>
+                <div style="font-size: 36px;">=</div>
+                <div class="reserve-item">
+                    <div class="reserve-label">恒定值 k</div>
+                    <div class="reserve-value">20,000,000</div>
+                </div>
+            </div>
+            <p style="text-align: center; color: #666; margin-top: 20px;">
+                当前汇率：<strong style="color: #8b5cf6; font-size: 20px;">1 ETH = 2,000 USDT</strong>
+            </p>
+        </div>
+
+        <div class="trade-flow">
+            <div class="trade-step">
+                <div style="flex: 1;">
+                    <strong>用户操作：</strong>
+                    <p style="margin-left: 10px;">用 10 ETH 买入 USDT</p>
+                </div>
+            </div>
+
+            <div class="trade-arrow">↓</div>
+
+            <div class="trade-step">
+                <div style="flex: 1;">
+                    <strong>AMM 计算：</strong>
+                    <p style="margin-left: 10px;">
+                        新的 ETH 储备 = 100 + 10 = <span class="highlight">110</span><br>
+                        需要的 USDT = k / x = 20,000,000 / 110 ≈ <span class="highlight">181,818</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="trade-arrow">↓</div>
+
+            <div class="trade-step">
+                <div style="flex: 1;">
+                    <strong>交易结果：</strong>
+                    <p style="margin-left: 10px;">
+                        用户获得 <strong>18,182 USDT</strong><br>
+                        （不是 20,000，因为有滑点）<br>
+                        新汇率：<strong>1 ETH ≈ 1,653 USDT</strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="trade-arrow">↓</div>
+
+            <div class="trade-step">
+                <div style="flex: 1;">
+                    <strong>更新后状态：</strong>
+                    <p style="margin-left: 10px;">
+                        110 ETH × 181,818 USDT = 20,000,000 ✅<br>
+                        k 值保持不变
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <h2>传统做市商 vs AMM</h2>
+
+        <div class="comparison-table">
+            <div class="comparison-row">
+                <div class="comparison-cell">
+                    <div class="comparison-label"><strong>特性</strong></div>
+                </div>
+                <div class="comparison-cell">
+                    <div class="comparison-label"><strong>传统做市商</strong></div>
+                </div>
+                <div class="comparison-cell">
+                    <div class="comparison-label"><strong>AMM</strong></div>
+                </div>
+            </div>
+            <div class="comparison-row">
+                <div class="comparison-cell">
+                    <div class="comparison-label">价格制定</div>
+                </div>
+                <div class="comparison-cell">
+                    <div class="comparison-value">人工报单</div>
+                </div>
+                <div class="comparison-cell">
+                    <div class="comparison-value">算法自动</div>
+                </div>
+            </div>
+            <div class="comparison-row">
+                <div class="comparison-cell">
+                    <div class="comparison-label">交易时间</div>
+                </div>
+                <div class="comparison-cell">
+                    <div class="comparison-value">工作时段</div>
+                </div>
+                <div class="comparison-cell">
+                    <div class="comparison-value">7×24 小时</div>
+                </div>
+            </div>
+            <div class="comparison-row">
+                <div class="comparison-cell">
+                    <div class="comparison-label">流动性</div>
+                </div>
+                <div class="comparison-cell">
+                    <div class="comparison-value">依赖做市商</div>
+                </div>
+                <div class="comparison-cell">
+                    <div class="comparison-value">流动性提供者（LP）</div>
+                </div>
+            </div>
+            <div class="comparison-row">
+                <div class="comparison-cell">
+                    <div class="comparison-label">准入门槛</div>
+                </div>
+                <div class="comparison-cell">
+                    <div class="comparison-value">高（需要资质）</div>
+                </div>
+                <div class="comparison-cell">
+                    <div class="comparison-value">低（任何人可参与）</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>流动性提供者（LP）</h2>
+
+        <div class="highlight-box">
+            <p><strong>💰 谁来提供流动性？</strong></p>
+            <p>• 任何人都可以向交易池存入代币</p>
+            <p>• 存入比例必须符合当前池子比例（例如 1:2000）</p>
+            <p>• 作为回报，获得交易手续费的一部分（通常 0.3%）</p>
+            <p>• Uniswap 等平台让 LP 完全控制自己的资金</p>
+        </div>
+
+        <div class="risk-warning">
+            <p><strong>⚠️ LP 需要注意的风险</strong></p>
+            <p>• <strong>无常损失（Impermanent Loss）</strong>：代币价格偏离存入时的比例会导致损失</p>
+            <p>• <strong>滑点风险</strong>：大额交易会导致价格大幅变动</p>
+            <p>• <strong>智能合约风险</strong>：代码漏洞可能导致资金损失</p>
+        </div>
+
+        <h2>AMM 的优势与局限</h2>
+
+        <div class="highlight-box">
+            <p><strong>✅ 优势</strong></p>
+            <p>• <strong>无需信任</strong>：算法公开透明，资金在智能合约中</p>
+            <p>• <strong>永远在线</strong>：7×24 小时提供流动性</p>
+            <p>• <strong>无需许可</strong>：任何人都可以创建交易对</p>
+            <p>• <strong>抗审查</strong>：无法阻止特定交易</p>
+        </div>
+
+        <div class="risk-warning">
+            <p><strong>❌ 局限</strong></p>
+            <p>• <strong>资本效率低</strong>：需要大量资金提供足够的流动性</p>
+            <p>• <strong>价格发现慢</strong>：套利交易者才能使价格与外部市场一致</p>
+            <p>• <strong>无常损失</strong>：波动大的交易对可能导致 LP 损失</p>
+        </div>
+
+        <h2>真实世界应用</h2>
+
+        <div class="example-box">
+            <h3 style="color: #8b5cf6; margin-bottom: 15px;">Uniswap - 以太坊最大的 DEX</h3>
+            <p>• <strong>日均交易量</strong>：超过 10 亿美元</p>
+            <p>• <strong>总锁仓量（TVL）</strong>：超过 50 亿美元</p>
+            <p>• <strong>交易对数量</strong>：数千种代币对</p>
+            <p>• <strong>手续费</strong>：0.3%（部分池子为 0.05% 或 1%）</p>
+            <p style="margin-top: 15px;">Uniswap 使用恒定乘积 AMM，任何人都可以创建 ETH/USDT、ETH/USDC 等交易池，并提供流动性赚取手续费。</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>🎯 总结</h3>
+            <p>AMM 是去中心化金融的核心创新：</p>
+            <p>• <strong>恒定乘积公式</strong>：x × y = k 实现自动定价</p>
+            <p>• <strong>无需做市商</strong>：算法提供 7×24 小时流动性</p>
+            <p>• <strong>任何人参与</strong>：成为 LP 或交易者都无需许可</p>
+            <p>• <strong>权衡风险</strong>：无常损失 vs 手续费收益</p>
+            <p style="margin-top: 15px;">AMM 让 DeFi 真正实现了"无需信任"的交易，但也需要用户理解其中的风险和机制。</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公钥私钥是什么？理解非对称加密原理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px 15px;
+        }
+        .container {
+            max-width: 677px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 8px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 4px solid #4caf50;
+        }
+        h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        p {
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .key-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .key-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-width: 3px;
+            border-style: solid;
+        }
+        .key-card.private {
+            border-color: #ef5350;
+        }
+        .key-card.public {
+            border-color: #4caf50;
+        }
+        .key-icon {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .key-title {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .key-card.private .key-title {
+            color: #c62828;
+        }
+        .key-card.public .key-title {
+            color: #2e7d32;
+        }
+        .key-list {
+            font-size: 17px;
+            line-height: 2;
+        }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 35px;
+        }
+        .summary-box h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .summary-box p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 12px;
+        }
+        .summary-box p:last-child {
+            margin-bottom: 0;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .highlight {
+            background: #c8e6c9;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .flow-diagram {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        .flow-step {
+            text-align: center;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>公钥私钥是什么？理解非对称加密原理</h1>
+
+        <p>在比特币世界，有一对非常关键的概念：公钥和私钥。它们是非对称加密的基础，也是你拥有比特币的<span class="highlight">唯一凭证</span>。</p>
+
+        <h2>公钥和私钥对比</h2>
+
+        <div class="key-comparison">
+            <div class="key-card private">
+                <div class="key-icon">🔒</div>
+                <div class="key-title">私钥</div>
+                <div class="key-list">
+                    • 必须绝对保密<br>
+                    • 用于签名交易<br>
+                    • 丢失 = 资产丢失<br>
+                    • 像保险柜钥匙
+                </div>
+            </div>
+            <div class="key-card public">
+                <div class="key-icon">🔓</div>
+                <div class="key-title">公钥</div>
+                <div class="key-list">
+                    • 可以公开分享<br>
+                    • 用于验证签名<br>
+                    • 生成钱包地址<br>
+                    • 像邮箱地址
+                </div>
+            </div>
+        </div>
+
+        <h2>单向推导关系</h2>
+
+        <div class="flow-diagram">
+            <div class="flow-step">
+                <div style="background: #ef5350; color: white; padding: 15px; border-radius: 8px;">
+                    <strong>私钥</strong>
+                </div>
+            </div>
+            <div class="flow-step">
+                <div style="font-size: 24px;">→ 椭圆曲线加密 →</div>
+            </div>
+            <div class="flow-step">
+                <div style="background: #4caf50; color: white; padding: 15px; border-radius: 8px;">
+                    <strong>公钥</strong>
+                </div>
+            </div>
+            <div class="flow-step">
+                <div style="font-size: 24px; color: #ef5350;">✗ 无法反推</div>
+            </div>
+        </div>
+
+        <p style="margin-top: 15px; text-align: center;">私钥可以通过椭圆曲线加密生成公钥，但公钥无法反推出私钥。这种<span class="highlight">单向关系</span>是非对称加密的数学基础。</p>
+
+        <h2>数字签名原理</h2>
+
+        <div class="highlight-box">
+            <p><strong>✍️ 签名过程（只有你能做）</strong></p>
+            <p>1. 你用私钥对交易签名</p>
+            <p>2. 交易 + 签名广播到网络</p>
+            <p>3. 所有人都可以用公钥验证</p>
+        </div>
+
+        <div class="highlight-box">
+            <p><strong>✅ 验证过程（任何人都能做）</strong></p>
+            <p>1. 矿工收到交易和签名</p>
+            <p>2. 用公钥验证签名是否有效</p>
+            <p>3. 验证通过 → 打包进区块</p>
+        </div>
+
+        <h2>为什么说"Not your keys, not your coins"？</h2>
+
+        <div class="highlight-box">
+            <p><strong>🔑 这是核心精神</strong></p>
+            <p>在比特币世界，<strong>私钥 = 资产</strong>：</p>
+            <p>• 你自己持有私钥 = <span class="highlight">完全控制</span></p>
+            <p>• 交易所托管 = <span class="highlight">借钱给别人</span></p>
+            <p>• 失去私钥 = <span class="highlight">失去比特币</span></p>
+            <p>这句话提醒你必须<strong>自己保管私钥</strong>。</p>
+        </div>
+
+        <h2>钱包地址的生成</h2>
+
+        <p>钱包地址是从公钥生成的。公钥经过Hash和编码处理，变成我们常见的"1A1zP..."这种格式。这个过程确保：</p>
+
+        <div class="highlight-box">
+            <p>• <strong>任何人</strong>都可以向地址发送比特币</p>
+            <p>• <strong>只有私钥持有者</strong>才能使用这些比特币</p>
+            <p>• 地址和公钥可以公开，不会暴露私钥</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>🎯 总结</h3>
+            <p>非对称加密让比特币实现安全交易：</p>
+            <p>• <strong>私钥签名</strong>，<strong>公钥验证</strong></p>
+            <p>• <strong>私钥生成公钥</strong>，<strong>单向不可逆</strong></p>
+            <p>• <strong>保护好私钥</strong> = <strong>保护好资产</strong></p>
+            <p style="margin-top: 15px;">记住："Not your keys, not your coins" —— 这不仅是技术特性，更是个人金融主权的核心理念。</p>
+        </div>
+    </div>
+</body>
+</html>

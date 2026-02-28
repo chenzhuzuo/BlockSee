@@ -139,6 +139,46 @@
       "duration": "8 分钟",
       "prerequisites": ["keys-06"],
       "quiz": "bitcoin-07"
+    },
+    {
+      "id": "fork-08",
+      "path": "/fork-08",
+      "category": "guide",
+      "order": 8,
+      "title": {
+        "zh": "分叉是什么？",
+        "en": "What is a Fork?"
+      },
+      "description": {
+        "zh": "理解区块链的演化与分歧",
+        "en": "Understanding blockchain evolution and forks"
+      },
+      "icon": "GitBranch",
+      "color": "from-cyan-400 via-blue-500 to-indigo-500",
+      "difficulty": "beginner",
+      "duration": "7 分钟",
+      "prerequisites": ["bitcoin-07"],
+      "quiz": "fork-08"
+    },
+    {
+      "id": "amm-09",
+      "path": "/amm-09",
+      "category": "guide",
+      "order": 9,
+      "title": {
+        "zh": "AMM 是什么？",
+        "en": "What is AMM?"
+      },
+      "description": {
+        "zh": "理解自动做市商机制",
+        "en": "Understanding automated market maker"
+      },
+      "icon": "TrendingUp",
+      "color": "from-purple-400 via-pink-500 to-rose-500",
+      "difficulty": "intermediate",
+      "duration": "10 分钟",
+      "prerequisites": ["blockchain-03"],
+      "quiz": "amm-09"
     }
   ],
   "experiments": [

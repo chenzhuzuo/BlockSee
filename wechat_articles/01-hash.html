@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hash是什么？理解数据的唯一指纹</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px 15px;
+        }
+        .container {
+            max-width: 677px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 8px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 4px solid #00bcd4;
+        }
+        h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        p {
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .hash-demo {
+            background: #f0f9ff;
+            border-left: 4px solid #00bcd4;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .hash-output {
+            background: #00bcd4;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            word-break: break-all;
+            margin: 15px 0;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .feature-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00bcd4;
+            margin-bottom: 8px;
+        }
+        .feature-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 35px;
+        }
+        .summary-box h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .summary-box p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 12px;
+        }
+        .summary-box p:last-child {
+            margin-bottom: 0;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hash是什么？理解数据的唯一指纹</h1>
+
+        <p>在比特币的世界里，Hash（哈希）是最核心的概念之一。它就像数据的"指纹"——不管数据多大，都能生成一个固定长度的唯一标识。</p>
+
+        <h2>Hash的基本特性</h2>
+
+        <p>Hash是一种<span class="highlight">单向函数</span>：你可以轻松从数据计算出Hash，但几乎不可能从Hash反推出原始数据。比特币使用的是SHA-256算法，输出总是64个十六进制字符。</p>
+
+        <div class="hash-demo">
+            <p style="margin-bottom: 15px;"><strong>💡 核心特点</strong></p>
+            <p>• <strong>固定长度</strong>：无论输入数据多大，输出总是64个字符</p>
+            <p>• <strong>雪崩效应</strong>：输入的微小变化会导致输出完全不同</p>
+            <p>• <strong>单向不可逆</strong>：无法从Hash反推出原始数据</p>
+            <p>• <strong>确定性</strong>：相同输入永远产生相同输出</p>
+        </div>
+
+        <h2>雪崩效应演示</h2>
+
+        <p>Hash最神奇的特性是"雪崩效应"——哪怕只改动一个字母，结果都会完全不同：</p>
+
+        <div class="hash-demo">
+            <p><strong>原始输入：</strong></p>
+            <p>hello blockchain</p>
+            <p style="margin-top: 10px;"><strong>SHA-256输出：</strong></p>
+            <div class="hash-output">2cf24dba5fb0a30e26e83b2ac5b9e35e8d8d6bf1</div>
+        </div>
+
+        <div class="hash-demo">
+            <p><strong>修改一个字母：</strong></p>
+            <p>Hello blockchain</p>
+            <p style="margin-top: 10px;"><strong>SHA-256输出：</strong></p>
+            <div class="hash-output">185f8bd24a594440467313688cc2308ef6dfe8f8d8e</div>
+            <p style="margin-top: 10px; color: #e65100; font-size: 14px;">⚠️ 看到了吗？只改了一个字母，但Hash完全不同！</p>
+        </div>
+
+        <h2>Hash在比特币中的作用</h2>
+
+        <p>在比特币系统中，Hash有三个核心作用：</p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <div class="feature-title">验证数据完整</div>
+                <div class="feature-desc">通过对比Hash值，就能知道数据是否被篡改过</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⛓️</div>
+                <div class="feature-title">链接区块</div>
+                <div class="feature-desc">每个区块包含前一个区块的Hash，形成区块链</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⛏️</div>
+                <div class="feature-title">挖矿机制</div>
+                <div class="feature-desc">矿工需要找到符合特定难度要求的Hash</div>
+            </div>
+        </div>
+
+        <h2>为什么说Hash是"指纹"？</h2>
+
+        <p>就像每个人的指纹都是独一无二的，数据的Hash也是唯一的：</p>
+
+        <ul style="margin-left: 20px; margin-bottom: 20px;">
+            <li>• <strong>几乎不可能碰撞</strong>：找到两个不同数据产生相同Hash的概率极低</li>
+            <li>• <strong>快速验证</strong>：对比Hash比对比原始数据快得多</li>
+            <li>• <strong>隐私保护</strong>：可以公开Hash而不暴露原始数据</li>
+        </ul>
+
+        <div class="summary-box">
+            <h3>🎯 总结</h3>
+            <p>Hash是数据的唯一数字指纹：</p>
+            <p>• <strong>固定长度</strong>：不管输入多大，输出总是64位</p>
+            <p>• <strong>雪崩效应</strong>：微小变化导致完全不同的结果</p>
+            <p>• <strong>单向不可逆</strong>：无法从Hash反推原始数据</p>
+            <p style="margin-top: 15px;">正是这种特性，让比特币能够检测任何数据篡改，保证了网络的安全。但单个区块的Hash还不够，让我们看看区块是如何通过Hash串联成区块链的。</p>
+        </div>
+    </div>
+</body>
+</html>

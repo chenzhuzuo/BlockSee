@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>减半机制是什么？理解比特币的稀缺性设计</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px 15px;
+        }
+        .container {
+            max-width: 677px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 8px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 4px solid #ffc107;
+        }
+        h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        p {
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .highlight-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .halving-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+        .halving-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .halving-row:last-child {
+            border-bottom: none;
+        }
+        .halving-cell {
+            text-align: center;
+            flex: 1;
+        }
+        .halving-label {
+            font-size: 16px;
+            color: #666;
+            text-align: left;
+        }
+        .halving-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e65100;
+        }
+        .halving-value.highlight {
+            color: #f57c00;
+            font-size: 24px;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 35px;
+        }
+        .summary-box h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .summary-box p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 12px;
+        }
+        .summary-box p:last-child {
+            margin-bottom: 0;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .interval-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>减半机制是什么？理解比特币的稀缺性设计</h1>
+
+        <p>想象一下，你发行了一张<strong>限量版专辑</strong>，总共只发行1000张。每卖出210张，剩下的单价就要<strong>翻倍</strong>。比特币的减半机制就是类似的原理——通过控制发行速度来确保稀缺性。</p>
+
+        <h2>历史上的减半</h2>
+
+        <div class="halving-table">
+            <div class="halving-row">
+                <div class="halving-cell halving-label">第N次</div>
+                <div class="halving-cell halving-value">区块奖励</div>
+                <div class="halving-cell halving-value highlight">时间</div>
+            </div>
+            <div class="halving-row">
+                <div class="halving-cell halving-label">第0次</div>
+                <div class="halving-cell halving-value">50 BTC</div>
+                <div class="halving-cell halving-value">2009年1月</div>
+            </div>
+            <div class="halving-row">
+                <div class="halving-cell halving-label">第1次</div>
+                <div class="halving-cell halving-value">25 BTC</div>
+                <div class="halving-cell halving-value">2012年11月</div>
+            </div>
+            <div class="halving-row">
+                <div class="halving-cell halving-label">第2次</div>
+                <div class="halving-cell halving-value">12.5 BTC</div>
+                <div class="halving-cell halving-value">2016年7月</div>
+            </div>
+            <div class="halving-row">
+                <div class="halving-cell halving-label">第3次</div>
+                <div class="halving-cell halving-value">6.25 BTC</div>
+                <div class="halving-cell halving-value">2020年5月</div>
+            </div>
+            <div class="halving-row">
+                <div class="halving-cell halving-label">第4次</div>
+                <div class="halving-cell halving-value">3.125 BTC</div>
+                <div class="halving-cell halving-value">2024年4月</div>
+            </div>
+        </div>
+
+        <h2>按区块减半，不是按时间</h2>
+
+        <div class="highlight-box">
+            <p><strong>⏱️ 关键点</strong></p>
+            <p>比特币规定每<strong>21万个区块</strong>减半一次，而不是每4年减半一次。</p>
+            <p>这是因为区块生成时间不固定——有时快，有时慢。</p>
+            <p>按区块计数更准确，确保发行节奏不受算力变化影响。</p>
+            <div class="interval-box">
+                <p style="color: #1976d2; font-weight: bold;">210,000个区块 ÷ 10分钟/块 ≈ 3年11个月</p>
+            </div>
+        </div>
+
+        <h2>为什么叫"数字黄金"？</h2>
+
+        <div class="highlight-box">
+            <p><strong>💎 稀缺性</strong></p>
+            <p>就像地球上黄金储量有限，比特币总量锁定2100万枚：</p>
+            <p>• 每4年产量减半，新币越来越少</p>
+            <p>• 无人能随意增发</p>
+            <p>• 这种确定性让比特币像黄金一样保值</p>
+        </div>
+
+        <h2>减半的经济学意义</h2>
+
+        <p>减半机制创造了一个有趣的<span class="highlight">供需动态</span>：</p>
+
+        <div class="highlight-box">
+            <p><strong>📊 供应减少 + 需求增加 = ？</strong></p>
+            <p>• 新币发行速度<strong>指数下降</strong></p>
+            <p>• 如果需求保持或增长，<strong>价格上涨</strong></p>
+            <p>• 矿工收益减半，但价值可能上升</p>
+            <p>• 长期来看，这是<strong>抗通胀</strong>的设计</p>
+        </div>
+
+        <h2>预计的减半时间线</h2>
+
+        <p>比特币将一直减半到2140年左右，届时99%以上的比特币已被挖出。之后，矿工的收益将主要依赖交易手续费。</p>
+
+        <div class="summary-box">
+            <h3>🎯 总结</h3>
+            <p>减半机制确保比特币的稀缺性：</p>
+            <p>• <strong>每21万个区块</strong>奖励减半</p>
+            <p>• <strong>总量上限</strong>2100万枚</p>
+            <p>• <strong>新币发行</strong>速度递减</p>
+            <p>• <strong>稀缺性支撑</strong>价值存储功能</p>
+            <p style="margin-top: 15px;">这种设计让比特币成为真正的数字黄金。但要拥有比特币，你需要了解公钥和私钥的概念。</p>
+        </div>
+    </div>
+</body>
+</html>

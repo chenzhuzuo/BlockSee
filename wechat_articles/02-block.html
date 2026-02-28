@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>区块是什么？探索真实BTC区块结构</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px 15px;
+        }
+        .container {
+            max-width: 677px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 8px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 4px solid #9c27b0;
+        }
+        h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        p {
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .block-structure {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .field-list {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .field-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .field-item:last-child {
+            border-bottom: none;
+        }
+        .field-name {
+            font-weight: bold;
+            color: #9c27b0;
+            font-size: 16px;
+        }
+        .field-desc {
+            color: #666;
+            font-size: 14px;
+        }
+        .highlight-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 15px;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #9c27b0 0%, #e91e63 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 35px;
+        }
+        .summary-box h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .summary-box p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 12px;
+        }
+        .summary-box p:last-child {
+            margin-bottom: 0;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>区块是什么？探索真实BTC区块结构</h1>
+
+        <p>比特币网络中的交易被打包进"区块"中，每个区块就像一个数字纸箱，里面装着一组交易数据和区块头信息。理解区块的结构，是理解整个比特币系统的基础。</p>
+
+        <h2>BTC区块的6个关键字段</h2>
+
+        <p>一个标准的比特币区块由区块头和交易列表组成，区块头包含6个关键字段：</p>
+
+        <div class="block-structure">
+            <p style="margin-bottom: 15px;"><strong>📦 区块结构概览</strong></p>
+            <p>区块就像快递包裹，有"包装单"（区块头）和"物品"（交易列表）。区块头记录了元数据，交易列表包含实际的转账信息。</p>
+        </div>
+
+        <div class="field-list">
+            <div class="field-item">
+                <span class="field-name">📋 版本号</span>
+                <span class="field-desc">软件版本</span>
+            </div>
+            <div class="field-item">
+                <span class="field-name">🔗 前区块Hash</span>
+                <span class="field-desc">上一个区块的身份证号</span>
+            </div>
+            <div class="field-item">
+                <span class="field-name">🌳 默克尔根</span>
+                <span class="field-desc">所有交易的汇总标签</span>
+            </div>
+            <div class="field-item">
+                <span class="field-name">⏰ 时间戳</span>
+                <span class="field-desc">区块打包时间</span>
+            </div>
+            <div class="field-item">
+                <span class="field-name">🎯 难度目标</span>
+                <span class="field-desc">挖矿难度要求</span>
+            </div>
+            <div class="field-item">
+                <span class="field-name">🔢 随机数</span>
+                <span class="field-desc">矿工尝试次数</span>
+            </div>
+        </div>
+
+        <h2>为什么需要区块？</h2>
+
+        <p>为什么不直接记录交易，而要打包成区块？答案在于<strong>安全性和效率</strong>：</p>
+
+        <div class="highlight-box">
+            <p><strong>💡 核心原因</strong></p>
+            <p>把交易打包成块，然后计算整块的Hash。任何一笔交易被改，整块的Hash都会变，立刻就能发现篡改。</p>
+            <p style="margin-top: 10px;">同时，批量处理交易比逐个处理更高效，也更容易达成共识。</p>
+        </div>
+
+        <h2>默克尔根的作用</h2>
+
+        <p>你可能会问：如果区块有几千笔交易，怎么快速验证？答案就是<strong>默克尔根</strong>。</p>
+
+        <div class="block-structure">
+            <p style="margin-bottom: 15px;"><strong>🌳 默克尔树</strong></p>
+            <p>默克尔根像一棵倒过来的树，把所有交易的Hash一层层合并。不管有多少笔交易，最后只需要验证这一个值就能知道所有交易是否完整。</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #666;">• 交易A的Hash + 交易B的Hash → 合并Hash</p>
+            <p style="font-size: 14px; color: #666;">• 继续两两合并，直到只剩一个根Hash</p>
+            <p style="font-size: 14px; color: #666;">• 这个根Hash就是默克尔根，存放在区块头</p>
+        </div>
+
+        <h2>区块如何防止篡改？</h2>
+
+        <p>每个区块都包含前一个区块的Hash，这形成了一条"证据链"：</p>
+
+        <div class="highlight-box">
+            <p><strong>🔒 防篡改机制</strong></p>
+            <p>假设有人想偷偷修改区块 #N 的数据：</p>
+            <p>1. 修改后，区块 #N 的Hash会改变</p>
+            <p>2. 但区块 #N+1 记录的仍是旧的Hash</p>
+            <p>3. Hash对不上，链就断了</p>
+            <p style="margin-top: 10px;">要成功篡改，攻击者需要重新计算所有后续区块，并超过全网51%的算力——几乎不可能。</p>
+        </div>
+
+        <h2>区块大小限制</h2>
+
+        <p>比特币区块有大小限制（当前为1MB，SegWit升级后有效容量约2-4MB）。这限制了每个区块能包含的交易数量，确保节点能够轻松验证所有交易。</p>
+
+        <div class="summary-box">
+            <h3>🎯 总结</h3>
+            <p>区块是比特币网络的基本数据单位：</p>
+            <p>• <strong>6个关键字段</strong>：版本、前区块Hash、默克尔根、时间戳、难度、随机数</p>
+            <p>• <strong>默克尔根</strong>：高效验证所有交易的完整性</p>
+            <p>• <strong>链式连接</strong>：每个区块包含前区块Hash，形成证据链</p>
+            <p>• <strong>防篡改</strong>：任何修改都会导致Hash不匹配，链断裂</p>
+            <p style="margin-top: 15px;">单个区块就能检测篡改，但真正的威力在于把区块"串"起来。接下来我们看看区块链是如何工作的。</p>
+        </div>
+    </div>
+</body>
+</html>

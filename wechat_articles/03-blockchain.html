@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>区块链是什么？见证链式连接的级联效应</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px 15px;
+        }
+        .container {
+            max-width: 677px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 8px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 4px solid #e91e63;
+        }
+        h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        p {
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .chain-demo {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .block-chain {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .chain-block {
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .chain-arrow {
+            font-size: 24px;
+            color: #e91e63;
+        }
+        .highlight-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 15px;
+        }
+        .cascade-demo {
+            background: #ffe0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 35px;
+        }
+        .summary-box h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .summary-box p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 12px;
+        }
+        .summary-box p:last-child {
+            margin-bottom: 0;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>区块链是什么？见证链式连接的级联效应</h1>
+
+        <p>前面讲了区块的结构，但这些区块是如何"串"起来的？答案就是<strong>区块链</strong>。每个区块都包含前一个区块的Hash，形成一条不可篡改的证据链。</p>
+
+        <h2>链式连接的原理</h2>
+
+        <p>每个区块的区块头都有一个"前区块Hash"字段，记录着上一个区块的Hash值。这样就把所有区块串成了链：</p>
+
+        <div class="chain-demo">
+            <div class="block-chain">
+                <div class="chain-block">区块 #0<br>创世区块</div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-block">区块 #1<br>包含#0的Hash</div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-block">区块 #2<br>包含#1的Hash</div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-block">区块 #3<br>包含#2的Hash</div>
+            </div>
+            <p style="margin-top: 15px;">每个区块的"前区块Hash"字段，都指向它的父区块，形成了链式结构。</p>
+        </div>
+
+        <h2>为什么这样设计？</h2>
+
+        <p>链式连接实现了<strong>防篡改的级联效应</strong>：</p>
+
+        <div class="highlight-box">
+            <p><strong>🔒 防篡改机制</strong></p>
+            <p>假设有人想偷偷修改区块 #1 的数据：</p>
+            <p>1. 修改后，区块 #1 的Hash会改变</p>
+            <p>2. 但区块 #2 记录的仍是旧的Hash</p>
+            <p>3. Hash对不上，链就断了</p>
+            <p style="margin-top: 10px;">更糟糕的是，区块 #3 也记录了区块 #2 的Hash（还是旧的），所以链的断裂会向后传播，影响所有后续区块。</p>
+        </div>
+
+        <h2>级联效应的可视化</h2>
+
+        <div class="cascade-demo">
+            <p style="margin-bottom: 15px;"><strong>💥 修改一个区块的影响</strong></p>
+            <div style="background: white; padding: 15px; border-radius: 6px;">
+                <p style="color: #e91e63; margin-bottom: 10px;">区块 #1 被篡改 → Hash改变</p>
+                <p style="color: #ff9800; margin-bottom: 10px;">↓ 区块 #2 的"前区块Hash"与实际不符 → 链断裂</p>
+                <p style="color: #f44336; margin-bottom: 10px;">↓ 区块 #3 的"前区块Hash"与实际不符 → 链断裂</p>
+                <p style="color: #d32f2f;">↓ ... 所有后续区块都受影响</p>
+            </div>
+            <p style="margin-top: 15px;">这种"改一个，全链崩"的特性，就是级联效应。</p>
+        </div>
+
+        <h2>篡改有多难？</h2>
+
+        <p>要成功修改历史数据，攻击者需要：</p>
+
+        <div class="highlight-box">
+            <p><strong>⚠️ 四个必要条件</strong></p>
+            <p>1. <strong>修改目标区块</strong>的数据</p>
+            <p>2. <strong>重新计算</strong>该区块的Hash</p>
+            <p>3. <strong>重新计算</strong><strong>所有后续区块</strong>的Hash</p>
+            <p>4. <strong>超过全网51%</strong>的算力，让自己的链成为最长链</p>
+            <p style="margin-top: 10px;">第3步尤其困难——需要重新计算成千上万个区块，每秒10个区块的速度也需要几天几夜。而在这期间，全网已经继续生成新区块了。</p>
+        </div>
+
+        <h2>最长链原则</h2>
+
+        <p>当网络出现分叉时，节点会选择<strong>累计工作量最大</strong>（通常是最长）的链。这意味着攻击者不仅要重写历史，还要比诚实网络更快地生成新区块。</p>
+
+        <div class="summary-box">
+            <h3>🎯 总结</h3>
+            <p>区块链通过链式连接实现不可篡改：</p>
+            <p>• <strong>每个区块</strong>都包含前一个区块的Hash</p>
+            <p>• <strong>修改任意区块</strong>会导致后续所有区块失效</p>
+            <p>• <strong>重新计算</strong>所有区块的成本极高</p>
+            <p>• <strong>超过51%算力</strong>几乎不可能</p>
+            <p style="margin-top: 15px;">这种链式结构让比特币成为真正不可篡改的分布式账本。但谁来生成这些区块？让我们看看挖矿的机制。</p>
+        </div>
+    </div>
+</body>
+</html>
